@@ -1,0 +1,32 @@
+
+.opportunities-page {
+  padding: 30px;
+  font-family: Arial, sans-serif;
+}
+
+.opportunities-page h1,
+.opportunity-card h2 {
+  color: #263b5e;
+}
+
+.opportunity-card {
+  padding: 20px;
+  margin: 20px 0;
+  background-color: #f4f6fa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.opportunity-card button {
+  padding: 10px 15px;
+  background-color: #263b5e;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+  .opportunities-page {
+    padding: 10px;
+  }
+}

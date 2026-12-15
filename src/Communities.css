@@ -1,0 +1,26 @@
+
+.communities-page {
+  padding: 30px;
+  font-family: Arial, sans-serif;
+}
+
+.communities-page h1,
+.communities-page h2 {
+  color: #263b5e;
+}
+
+.community-card {
+  padding: 20px;
+  margin: 15px 0;
+  background-color: #f4f6fa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.community-card button {
+  padding: 10px 15px;
+  background-color: #263b5e;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}

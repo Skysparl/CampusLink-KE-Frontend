@@ -17,12 +17,28 @@ export const mockApi = {
   async login({ email, password }) {
     await delay();
     if (!email || !password) throw new Error('Email and password are required.');
-    const user = users.find((u) => u.email === email) || {
-      ...mockUsers[0],
-      email,
+
+    const existing = users.find((u) => u.email === email);
+    if (existing) {
+      return { token: `mock-token-${existing.id}`, user: existing };
+    }
+
+    const newUser = {
       id: uid('u'),
+      fullName: email.split('@')[0],
+      email,
+      school: 'University of Nairobi',
+      course: 'Undeclared',
+      fieldOfStudy: 'Other',
+      yearOfStudy: 'Year 1',
+      skills: [],
+      avatarUrl: null,
+      bio: '',
+      verified: true,
+      createdAt: new Date().toISOString(),
     };
-    return { token: `mock-token-${user.id}`, user };
+    users.push(newUser);
+    return { token: `mock-token-${newUser.id}`, user: newUser };
   },
 
   async register(payload) {

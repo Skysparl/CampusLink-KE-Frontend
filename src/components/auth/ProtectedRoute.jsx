@@ -1,13 +1,12 @@
-import { Navigate, useLocation } from "react-router-dom";
-import { useAUth } from '../../hooks/useAuth';
-import spinner from '../ui/spinner';
+import { Navigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../../hooks/useAuth';
+import Spinner from '../ui/Spinner';
 
-export default function ProtectedRouted({ children }) {
-    const { user, loading } = useAuth();
-    const Location = useLocation();
+export default function ProtectedRoute({ children }) {
+  const { user, loading } = useAuth();
+  const location = useLocation();
 
-    if (loading) return <spinner label="checking session..."/>;
-    if (!user) return <Navigate to="/login" state={{ from: location.pathname }} replace /
-    >;
-    return children;
+  if (loading) return <Spinner label="Checking session…" />;
+  if (!user) return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+  return children;
 }

@@ -1,6 +1,6 @@
 # CampusLink KE — Frontend
 
-Frontend repo for CampusLink KE, a campus social networking app for Kenyan university and college students. Built with React + Vite + Tailwind CSS as part of our Moringa end-of-module project (Dec 14–18, 2026).
+Frontend repo for CampusLink KE, a campus social networking app for Kenyan university and college students. Built with React + Vite + Tailwind CSS.
 
 ## What it does
 
@@ -12,7 +12,7 @@ Students use CampusLink KE to:
 - Browse verified opportunities (internships, scholarships, hackathons)
 - Message other students after connecting
 
-The app currently runs on a mock API (in-memory data), so it works end-to-end without the backend running. Flip one env var when FastAPI is live.
+The app runs on a mock API (in-memory data), so it works end-to-end without the backend running. Flip one env var when FastAPI is live.
 
 ## Getting it running
 

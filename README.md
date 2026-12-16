@@ -27,8 +27,7 @@ npm run dev
 ## Design
 
 Figma mockups and design tokens:
-https://www.figma.com/design/bsoGtii3eqrus2Yq0ZNk34/CampusLink-KE
-
+https://www.figma.com/design/bsoGtii3eqrus2Yq0ZNk34/Untitled?node-id=0-1&t=CfvzlyR1QIWMXn1q-1
 The app implements the palette and layout from this file — navy `#154354` primary, terracotta `#dc6a24` accent, mobile-first with bottom navigation.
 
 Frames:

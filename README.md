@@ -23,3 +23,15 @@ git clone https://github.com/Skysparl/CampusLink-KE-Frontend.git
 cd CampusLink-KE-Frontend
 npm install
 npm run dev
+
+## Design
+
+Figma mockups and design tokens:
+https://www.figma.com/design/bsoGtii3eqrus2Yq0ZNk34/CampusLink-KE
+
+The app implements the palette and layout from this file — navy `#154354` primary, terracotta `#dc6a24` accent, mobile-first with bottom navigation.
+
+Frames:
+- Design Tokens — colour swatches + typography
+- Login — email + password + Google/GitHub social buttons
+- Home Feed — composer with 4 post types + sample post cards

@@ -5,11 +5,11 @@ export const  ENDPOINTS = {
         social: '/auth/social',
         me: '/auth/me',
     },
-    user: {
-        profile: (id) => `/users/${id}`,
-        updateProfile: (id) => `/users/${id}`,
-        search: '/users/search',
-    },
+      users: {
+    profile: (id) => `/users/${id}`,
+    updateProfile: (id) => `/users/${id}`,
+    list: '/users',
+  },
     posts: {
         list: '/posts',
         create: '/posts',

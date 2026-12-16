@@ -1,4 +1,3 @@
-
 import { ENDPOINTS } from './endpoints';
 import { mockApi } from './mock/mockApi';
 
@@ -54,14 +53,21 @@ export const api = {
       USE_MOCK
         ? mockApi.updateProfile(id, patch)
         : request(ENDPOINTS.users.updateProfile(id), { method: 'PATCH', body: patch }),
-    search: (params = {}) =>
+    list: (params = {}) =>
       USE_MOCK
         ? mockApi.searchUsers(params)
         : request(
-          `${ENDPOINTS.users.search}?q=${encodeURIComponent(params.q || '')}` +
+          `${ENDPOINTS.users.list}` +
+          `?search=${encodeURIComponent(params.search || params.q || '')}` +
           `&school=${encodeURIComponent(params.school || '')}` +
-          `&fieldOfStudy=${encodeURIComponent(params.fieldOfStudy || '')}`,
+          `&course=${encodeURIComponent(params.course || '')}` +
+          `&year_of_study=${encodeURIComponent(params.year_of_study || '')}` +
+          `&looking_for=${encodeURIComponent(params.looking_for || '')}`,
         ),
+    // Alias so existing call sites (e.g. Khadra's Discover) keep working
+    search(params = {}) {
+      return this.list(params);
+    },
   },
 
   posts: {

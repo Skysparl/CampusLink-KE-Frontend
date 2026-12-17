@@ -1,0 +1,33 @@
+
+[
+  {
+    "name": "Amina Hassan",
+    "course": "Software Engineering",
+    "interests": "Coding, Technology",
+    "image": "https://i.pravatar.cc/150?img=47"
+  },
+  {
+    "name": "Mumbua Mbithi",
+    "course": "Information Technology",
+    "interests": "Design, Reading",
+    "image": "https://i.pravatar.cc/150?img=44"
+  },
+  {
+    "name": "Elvis Kimani",
+    "course": "Software Engineering",
+    "interests": "Programming, Music",
+    "image": "https://i.pravatar.cc/150?img=12"
+  },
+  {
+    "name": "Otieno Rolex",
+    "course": "Data Science",
+    "interests": "Technology, Sports",
+    "image": "https://i.pravatar.cc/150?img=13"
+  },
+  {
+    "name": "Nacima Muhidin",
+    "course": "Software Engineering",
+    "interests": "Coding, Design",
+    "image": "https://i.pravatar.cc/150?img=32"
+  }
+]

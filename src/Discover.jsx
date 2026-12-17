@@ -1,48 +1,17 @@
 
 import { useState } from 'react'
 import './App.css'
+import studentsData from './data/students.json'
 
 function Discover() {
   const [search, setSearch] = useState('')
   const [profile, setProfile] = useState(null)
 
-  const students = [
-    {
-      name: 'Amina Hassan',
-      course: 'Software Engineering',
-      interests: 'Coding, Technology',
-      image: 'https://i.pravatar.cc/150?img=47'
-    },
-    {
-      name: 'Mumbua Mbithi',
-      course: 'Information Technology',
-      interests: 'Design, Reading',
-      image: 'https://i.pravatar.cc/150?img=44'
-    },
-    {
-      name: 'Elvis Kimani',
-      course: 'Software Engineering',
-      interests: 'Programming, Music',
-      image: 'https://i.pravatar.cc/150?img=12'
-    },
-    {
-      name: 'Otieno Rolex',
-      course: 'Data Science',
-      interests: 'Technology, Sports',
-      image: 'https://i.pravatar.cc/150?img=13'
-    },
-    {
-      name: 'Nacima Muhidin',
-      course: 'Software Engineering',
-      interests: 'Coding, Design',
-      image: 'https://i.pravatar.cc/150?img=32'
-    }
-  ]
+  const students = studentsData
 
   return (
     <div className="discover-page">
       <h1>Discover</h1>
-
       <p>Find students and connect with your campus community.</p>
 
       <input
@@ -59,7 +28,7 @@ function Discover() {
             student.name.toLowerCase().includes(search.toLowerCase())
           )
           .map((student) => (
-            <div className="student-card" key={student.name}>
+            <div className="student-card" key={student.id}>
               <img
                 src={student.image}
                 alt={student.name}

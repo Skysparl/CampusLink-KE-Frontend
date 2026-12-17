@@ -55,6 +55,14 @@ describe('Layout components', () => {
     expect(screen.getByText('Amina Wanjiku')).toBeInTheDocument();
     expect(screen.getByText('Log out')).toBeInTheDocument();
     expect(screen.queryByText('Sign up')).not.toBeInTheDocument();
+
+    expect(
+      screen.getByRole('link', { name: /Amina Wanjiku/ })
+    ).toHaveAttribute('href', '/profile');
+
+    expect(
+      screen.getByLabelText('Amina Wanjiku')
+    ).toBeInTheDocument();
   });
 
   it('logs out and navigates to login', () => {

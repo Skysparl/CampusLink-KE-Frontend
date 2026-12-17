@@ -97,7 +97,9 @@ describe('Profile page', () => {
 
     expect(screen.getByLabelText(/Course/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Skills/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Save changes/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Save changes/i }),
+    ).toBeInTheDocument();
   });
 
   it('can cancel editing', async () => {
@@ -216,5 +218,37 @@ describe('Profile page', () => {
     fireEvent.click(screen.getByRole('button', { name: /Save changes/i }));
 
     expect(await screen.findByText('Update failed')).toBeInTheDocument();
+  });
+
+  it('shows the saving state while saving', async () => {
+    let finishSaving;
+
+    api.users.updateProfile.mockReturnValue(
+      new Promise((resolve) => {
+        finishSaving = resolve;
+      }),
+    );
+
+    renderProfile();
+
+    fireEvent.click(
+      await screen.findByRole('button', { name: /Edit profile/i }),
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /Save changes/i }),
+    );
+
+    expect(
+      screen.getByRole('button', { name: /Saving…/i }),
+    ).toBeDisabled();
+
+    finishSaving(fakeUser);
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('button', { name: /Edit profile/i }),
+      ).toBeInTheDocument();
+    });
   });
 });

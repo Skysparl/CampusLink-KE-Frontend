@@ -1,36 +1,62 @@
-# CampusLink KE — Frontend
+# CampusLink KE – Frontend
 
-Frontend repo for CampusLink KE, a campus social networking app for Kenyan university and college students. Built with React + Vite + Tailwind CSS.
+CampusLink KE is a student networking platform designed to help university and college students connect and interact.
 
-## What it does
+## Project Links
 
-Students use CampusLink KE to:
-- Create a verified student profile (school, course, field, year, skills)
-- Post ideas, projects, questions, or study/exchange requests on the home feed
-- Find teammates by skill, school, or field of study
-- Join school-based and interest-based communities
-- Browse verified opportunities (internships, scholarships, hackathons)
-- Message other students after connecting
+- **GitHub Repository:** https://github.com/Skysparl/CampusLink-KE-Frontend
+- **Live Website:** To be added.
 
-The app runs on a mock API (in-memory data), so it works end-to-end without the backend running. Flip one env var when FastAPI is live.
+## Features
 
-## Getting it running
+- Student registration and login
+- Home Feed
+- Student Profiles
+- Discover Students
+- Communities
+- Opportunities
+- Messages
 
-You need Node 20+ and npm 10+.
+## Technologies Used
+
+- React
+- JavaScript
+- Vite
+- Tailwind CSS
+- CSS
+
+## Getting Started
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/Skysparl/CampusLink-KE-Frontend.git
+```
+
+Enter the project folder:
+
+```bash
 cd CampusLink-KE-Frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the application:
+
+```bash
 npm run dev
+```
 
-## Design
+Build the project:
 
-Figma mockups and design tokens:
-https://www.figma.com/design/bsoGtii3eqrus2Yq0ZNk34/Untitled?node-id=0-1&t=CfvzlyR1QIWMXn1q-1
-The app implements the palette and layout from this file — navy `#154354` primary, terracotta `#dc6a24` accent, mobile-first with bottom navigation.
+```bash
+npm run build
+```
 
-Frames:
-- Design Tokens — colour swatches + typography
-- Login — email + password + Google/GitHub social buttons
-- Home Feed — composer with 4 post types + sample post cards
+## Contributors
+
+CampusLink KE Team

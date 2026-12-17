@@ -168,8 +168,8 @@ describe('API service in real request mode', () => {
 
     realTokenStore.set('test-token');
 
-    await realApi.auth.login({ email: 'test@example.com' });
-    await realApi.auth.register({ fullName: 'Test Student' });
+    await realApi.auth.login({ email: 'test@example.com', password: 'Campus2026' });
+    await realApi.auth.register({ fullName: 'Test Student', email: 'test@example.com', password: 'Campus2026' });
     await realApi.auth.socialLogin('google');
     await realApi.auth.me();
 
@@ -190,13 +190,14 @@ describe('API service in real request mode', () => {
     await realApi.messages.send({ content: 'Hello' });
 
     expect(realApi.isMock).toBe(false);
-    expect(fetchMock).toHaveBeenCalledTimes(15);
+    expect(fetchMock).toHaveBeenCalledTimes(18);
 
     const loginCall = fetchMock.mock.calls[0];
 
     expect(loginCall[1].headers.Authorization).toBeUndefined();
 
-    const userCall = fetchMock.mock.calls[3];
+    // login = 2 calls, register = 3, social = 1, so auth.me is the 7th
+    const userCall = fetchMock.mock.calls[6];
 
     expect(userCall[1].headers.Authorization).toBe('Bearer test-token');
   });

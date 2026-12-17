@@ -13,6 +13,7 @@ const { searchMock, listMock, sendMock, pushMock } = vi.hoisted(() => ({
 
 vi.mock('../../services/api', () => ({
   api: {
+    isMock: true,
     users: { search: searchMock },
     messages: {
       list: listMock,
@@ -164,5 +165,15 @@ describe('Messages Page', () => {
     await waitFor(() => {
       expect(pushMock).toHaveBeenCalledWith('Message failed', 'error');
     });
+  });
+});
+
+describe('Messages page against the real server', () => {
+  it('shows a coming soon notice', async () => {
+    const { api } = await import('../../services/api');
+    api.isMock = false;
+    render(<Messages />);
+    expect(screen.getByText(/coming soon/i)).toBeInTheDocument();
+    api.isMock = true;
   });
 });

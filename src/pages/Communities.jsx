@@ -31,11 +31,11 @@ export default function Communities() {
     };
   }, [push]);
 
-  async function handleJoin(id) {
+  async function handleJoin(id, joined) {
     setJoining(id);
 
     try {
-      await api.communities.join(id);
+      await (joined ? api.communities.leave(id) : api.communities.join(id));
 
       const updated = await api.communities.list();
       setCommunities(updated);
@@ -83,17 +83,21 @@ export default function Communities() {
                 {community.description}
               </p>
 
-              <p className="mt-3 text-xs text-ink-muted">
-                {community.memberCount ?? community.members?.length ?? 0} members
-              </p>
+              {community.memberCount != null && (
+                <p className="mt-3 text-xs text-ink-muted">
+                  {community.memberCount} members
+                </p>
+              )}
 
               <button
                 type="button"
-                onClick={() => handleJoin(community.id)}
+                onClick={() => handleJoin(community.id, community.joined)}
                 disabled={joining === community.id}
                 className="mt-4 rounded-lg bg-primary-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
               >
-                {joining === community.id ? 'Please wait...' : 'Join Community'}
+                {joining === community.id
+                  ? 'Please wait...'
+                  : community.joined ? 'Leave Community' : 'Join Community'}
               </button>
             </div>
           ))}

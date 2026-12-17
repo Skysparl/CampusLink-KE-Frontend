@@ -34,7 +34,7 @@ export default function Opportunities() {
     const matchesSearch =
       opportunity.title.toLowerCase().includes(search.toLowerCase()) ||
       opportunity.organization.toLowerCase().includes(search.toLowerCase()) ||
-      opportunity.tags.some((tag) =>
+      (opportunity.tags || []).some((tag) =>
         tag.toLowerCase().includes(search.toLowerCase())
       );
 
@@ -121,7 +121,7 @@ export default function Opportunities() {
               </div>
 
               <div className="mt-4 flex flex-wrap gap-2">
-                {opportunity.tags.map((tag) => (
+                {(opportunity.tags || []).map((tag) => (
                   <span
                     key={tag}
                     className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-700"

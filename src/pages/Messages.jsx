@@ -5,7 +5,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../hooks/useToast';
 import Spinner from '../components/ui/Spinner';
 
-export default function Messages() {
+function MessagesInner() {
   const { user } = useAuth();
   const { push } = useToast();
 
@@ -196,4 +196,19 @@ export default function Messages() {
       )}
     </div>
   );
+}
+
+// The server has no messaging yet, so the real app shows a notice instead of a broken page.
+export default function Messages() {
+  if (!api.isMock) {
+    return (
+      <div className="mx-auto max-w-5xl">
+        <h1 className="text-xl font-semibold text-primary-800">Messages</h1>
+        <p className="mt-2 text-sm text-ink-muted">
+          Direct messages are coming soon.
+        </p>
+      </div>
+    );
+  }
+  return <MessagesInner />;
 }

@@ -1,6 +1,12 @@
 
 import { ENDPOINTS } from './endpoints';
 import { mockApi } from './mock/mockApi';
+import { fromServerUser, toServerUser } from './userMapper';
+import {
+  fromServerPost, toServerPost, fromServerCommunity, fromServerOpportunity,
+} from './dataMapper';
+
+const mapList = (fn) => (data) => (Array.isArray(data) ? data.map(fn) : []);
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
@@ -13,7 +19,7 @@ export const tokenStore = {
   clear: () => localStorage.removeItem(TOKEN_KEY),
 };
 
-async function request(path, { method = 'GET', body, auth = true } = {}) {
+async function request(path, { method = 'GET', body, auth = true, token } = {}) {
   if (!BASE_URL) {
     throw new Error(
       'Backend API URL is not configured. Enable mock mode or configure the deployed backend URL.'
@@ -23,8 +29,8 @@ async function request(path, { method = 'GET', body, auth = true } = {}) {
   const headers = { 'Content-Type': 'application/json' };
 
   if (auth) {
-    const token = tokenStore.get();
-    if (token) headers.Authorization = `Bearer ${token}`;
+    const bearer = token || tokenStore.get();
+    if (bearer) headers.Authorization = `Bearer ${bearer}`;
   }
 
   const res = await fetch(`${BASE_URL}${path}`, {
@@ -35,10 +41,37 @@ async function request(path, { method = 'GET', body, auth = true } = {}) {
 
   if (!res.ok) {
     const detail = await res.json().catch(() => ({ detail: res.statusText }));
-    throw new Error(detail.detail || `Request failed (${res.status})`);
+    // Validation errors arrive as a list, one entry per bad field.
+    const message = Array.isArray(detail.detail)
+      ? detail.detail.map((d) => `${d.loc?.at(-1)}: ${d.msg}`).join('. ')
+      : detail.detail;
+    throw new Error(message || `Request failed (${res.status})`);
   }
 
   return res.status === 204 ? null : res.json();
+}
+
+const fetchMe = async (token) =>
+  fromServerUser(await request(ENDPOINTS.auth.me, { token }));
+
+// The server returns only a token at login, so fetch the profile with it.
+async function serverLogin({ email, password }) {
+  const data = await request(ENDPOINTS.auth.login, {
+    method: 'POST',
+    body: { email, password },
+    auth: false,
+  });
+  const token = data.access_token;
+  return { token, user: await fetchMe(token) };
+}
+
+async function serverRegister(payload) {
+  await request(ENDPOINTS.auth.register, {
+    method: 'POST',
+    body: toServerUser(payload),
+    auth: false,
+  });
+  return serverLogin(payload);
 }
 
 export const api = {
@@ -46,22 +79,10 @@ export const api = {
 
   auth: {
     login: (creds) =>
-      USE_MOCK
-        ? mockApi.login(creds)
-        : request(ENDPOINTS.auth.login, {
-            method: 'POST',
-            body: creds,
-            auth: false,
-          }),
+      USE_MOCK ? mockApi.login(creds) : serverLogin(creds),
 
     register: (payload) =>
-      USE_MOCK
-        ? mockApi.register(payload)
-        : request(ENDPOINTS.auth.register, {
-            method: 'POST',
-            body: payload,
-            auth: false,
-          }),
+      USE_MOCK ? mockApi.register(payload) : serverRegister(payload),
 
     socialLogin: (provider) =>
       USE_MOCK
@@ -72,30 +93,32 @@ export const api = {
             auth: false,
           }),
 
-    me: () =>
-      USE_MOCK ? mockApi.getMe() : request(ENDPOINTS.auth.me),
+    me: () => (USE_MOCK ? mockApi.getMe() : fetchMe()),
   },
 
   users: {
-    updateProfile: (id, patch) =>
+    updateProfile: async (id, patch) =>
       USE_MOCK
         ? mockApi.updateProfile(id, patch)
-        : request(ENDPOINTS.users.updateProfile(id), {
-            method: 'PATCH',
-            body: patch,
-          }),
-
-    list: (params = {}) =>
-      USE_MOCK
-        ? mockApi.searchUsers(params)
-        : request(
-            `${ENDPOINTS.users.list}` +
-              `?search=${encodeURIComponent(params.search || params.q || '')}` +
-              `&school=${encodeURIComponent(params.school || '')}` +
-              `&course=${encodeURIComponent(params.course || '')}` +
-              `&year_of_study=${encodeURIComponent(params.year_of_study || '')}` +
-              `&looking_for=${encodeURIComponent(params.looking_for || '')}`
+        : fromServerUser(
+            await request(ENDPOINTS.users.updateProfile, {
+              method: 'PATCH',
+              body: toServerUser(patch),
+            })
           ),
+
+    list: async (params = {}) => {
+      if (USE_MOCK) return mockApi.searchUsers(params);
+
+      // Send only the filters in use: the server rejects empty values.
+      const query = new URLSearchParams({ limit: '50' });
+      const filters = { ...params, search: params.search || params.q };
+      for (const key of ['search', 'school', 'course', 'year_of_study', 'looking_for']) {
+        if (filters[key]) query.set(key, filters[key]);
+      }
+      const data = await request(`${ENDPOINTS.users.list}?${query}`);
+      return (data?.items || []).map(fromServerUser);
+    },
 
     search(params = {}) {
       return this.list(params);
@@ -104,22 +127,32 @@ export const api = {
 
   posts: {
     list: () =>
-      USE_MOCK ? mockApi.listPosts() : request(ENDPOINTS.posts.list),
+      USE_MOCK
+        ? mockApi.listPosts()
+        : request(`${ENDPOINTS.posts.list}/`).then(mapList(fromServerPost)),
 
     create: (payload) =>
       USE_MOCK
         ? mockApi.createPost(payload)
-        : request(ENDPOINTS.posts.create, {
+        : request(`${ENDPOINTS.posts.create}/`, {
             method: 'POST',
-            body: payload,
-          }),
+            body: toServerPost(payload),
+          }).then((p) => ({
+            ...fromServerPost(p),
+            author: {
+              id: payload.authorId,
+              fullName: payload.authorName,
+              school: payload.authorSchool,
+              avatarUrl: null,
+            },
+          })),
   },
 
   communities: {
     list: () =>
       USE_MOCK
         ? mockApi.listCommunities()
-        : request(ENDPOINTS.communities.list),
+        : request(`${ENDPOINTS.communities.list}/`).then(mapList(fromServerCommunity)),
 
     join: (id) =>
       USE_MOCK
@@ -140,7 +173,7 @@ export const api = {
     list: () =>
       USE_MOCK
         ? mockApi.listOpportunities()
-        : request(ENDPOINTS.opportunities.list),
+        : request(`${ENDPOINTS.opportunities.list}/`).then(mapList(fromServerOpportunity)),
   },
 
   connections: {

@@ -58,7 +58,7 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center bg-surface-soft px-4">
       <Card className="w-full max-w-md">
         <h1 className="text-2xl font-semibold text-primary-800">Log in to CampusLink KE</h1>
-        <p className="mt-1 text-sm text-ink-muted">Connect with verified Kenyan students.</p>
+        <p className="mt-1 text-sm text-ink-muted">Connect with Kenyan students.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4" noValidate>
           <Input
@@ -82,12 +82,6 @@ export default function Login() {
             {submitting ? 'Logging in…' : 'Log in'}
           </Button>
         </form>
-
-        <div className="my-5 flex items-center gap-3">
-          <span className="h-px flex-1 bg-surface-border" />
-          <span className="text-xs uppercase text-ink-muted">or</span>
-          <span className="h-px flex-1 bg-surface-border" />
-        </div>
 
         <SocialAuthButtons onSocial={handleSocial} disabled={submitting} />
 

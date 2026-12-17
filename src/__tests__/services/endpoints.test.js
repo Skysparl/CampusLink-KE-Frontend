@@ -6,13 +6,13 @@ describe('API endpoints', () => {
     expect(ENDPOINTS.auth.login).toBe('/auth/login');
     expect(ENDPOINTS.auth.register).toBe('/auth/register');
     expect(ENDPOINTS.auth.social).toBe('/auth/social');
-    expect(ENDPOINTS.auth.me).toBe('/auth/me');
+    expect(ENDPOINTS.auth.me).toBe('/users/me');
   });
 
   it('has user endpoints', () => {
     expect(ENDPOINTS.users.list).toBe('/users');
     expect(ENDPOINTS.users.profile(1)).toBe('/users/1');
-    expect(ENDPOINTS.users.updateProfile(2)).toBe('/users/2');
+    expect(ENDPOINTS.users.updateProfile).toBe('/users/me');
   });
 
   it('has post endpoints', () => {

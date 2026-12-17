@@ -24,8 +24,8 @@ export default function PostCard({ post }) {
             </div>
           )}
           <div className="mt-3 flex items-center gap-4 text-xs text-ink-muted">
-            <span>{post.likes} likes</span>
-            <span>{post.commentCount} comments</span>
+            <span>{post.likes ?? 0} likes</span>
+            <span>{post.commentCount ?? 0} comments</span>
           </div>
         </div>
       </div>

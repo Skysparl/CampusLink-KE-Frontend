@@ -3,12 +3,12 @@ export const ENDPOINTS = {
     register: '/auth/register',
     login: '/auth/login',
     social: '/auth/social',
-    me: '/auth/me',
+    me: '/users/me',
   },
 
   users: {
     profile: (id) => `/users/${id}`,
-    updateProfile: (id) => `/users/${id}`,
+    updateProfile: '/users/me',
     list: '/users',
   },
 

@@ -18,7 +18,9 @@ import { fromServerPost, toServerPost, fromServerOpportunity, fromServerCommunit
 describe('data mapper', () => {
   it('maps posts both ways', () => {
     expect(fromServerPost({ id: 1, post_type: 'idea', title: 'T', content: 'Body text here', author_id: 4 }))
-      .toMatchObject({ type: 'idea', body: 'Body text here', author: { id: 4 } });
+      .toMatchObject({ type: 'idea', body: 'Body text here', author: { id: 4, fullName: 'Student' } });
+    expect(fromServerPost({ id: 2, post_type: 'idea', title: 'T', content: 'Body text here', author_id: 4, author_name: 'Amina W', author_school: 'JKUAT' }).author)
+      .toMatchObject({ fullName: 'Amina W', school: 'JKUAT' });
     expect(toServerPost({ type: 'idea', title: 'Title', body: '' }))
       .toEqual({ post_type: 'idea', title: 'Title', content: 'Title' });
   });

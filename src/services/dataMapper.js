@@ -9,8 +9,12 @@ export const fromServerPost = (p) => ({
   createdAt: p.created_at,
   likes: 0,
   commentCount: 0,
-  // The server sends only the author's id, so a name is not available yet.
-  author: { id: p.author_id, fullName: 'Student', school: '', avatarUrl: null },
+  author: {
+    id: p.author_id,
+    fullName: p.author_name || 'Student',
+    school: p.author_school || '',
+    avatarUrl: null,
+  },
 });
 
 export const toServerPost = ({ type, title, body }) => ({
